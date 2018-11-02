@@ -1,4 +1,4 @@
-Working with sandboxes is a click-heavy process. A stale sandbox is an easy way to accidentally introduce bugs into your release process. If you want to refresh several, or if you want to create a process for regular refreshes the Salesforce CLI can help
+Working with sandboxes is a click-heavy process. A stale sandbox is an easy way to accidentally introduce bugs into your release process. If you want to refresh several, or if you want to create a process for regular refreshes the Salesforce CLI can help.
 
 # Prerequisites
 
