@@ -1,31 +1,29 @@
-# Managing Sandboxes
-
 Working with sandboxes is a click-heavy process. A stale sandbox is an easy way to accidentally introduce bugs into your release process. If you want to refresh several, or if you want to create a process for regular refreshes the Salesforce CLI can help
 
-## Prerequisites
+# Prerequisites
 
-### Org Authorizations
+## Org Authorizations
 
 In order to perform these commands you will need to have authorized your production org with the Salesforce CLI with a user ID that has permissions to work with the setup menu with the "Customize Application" permission. 
 
 To mitigate risks in this instance, you may want to make this user have reduced data access and visibility permissions. 
 
-### Objects Involved
+## Objects Involved
 
 - **SandboxInfo:** Metadata about each individual sandbox (name, description, license, etc.)
 - **SandboxProcess:** Stores sandbox status data during the async refresh process
 
 Note these are all tooling API objects, requiring the `-t` flag.
 
-### Relevant SFCLI Commands
+## Relevant SFCLI Commands
 
     sfdx force:data:record:create
     sfdx force:data:record:update
     sfdx force:data:soql:query
 
-## Recipes
+# Recipes
 
-### List Sandboxes Status
+## List Sandboxes Status
 
 List statuses for the 20 most recent sandboxes associated with the org requested.  
 
@@ -43,7 +41,7 @@ SOQL Query commands can be verbose to type, so let's break down the SOQL Query f
     ORDER BY ActivateDate DESC   <--- show the most recent records at the top
     LIMIT 20   <--- Only show us the first 20
 
-### Create Sandbox
+## Create Sandbox
 
 Kick off the sandbox creation process. 
 
@@ -55,7 +53,7 @@ Permitted values for LicenseType are: DEVELOPER, DEVELOPER_PRO, PARTIAL, FULL
 
 These are a minimal subset of the fields you might want to populate when creating a new sandbox. The full list of field for creating a new sandbox are found in the tooling API [documentation](https://developer.salesforce.com/docs/atlas.en-us.api_tooling.meta/api_tooling/tooling_api_objects_sandboxinfo.htm).
 
-### Refresh Sandbox
+## Refresh Sandbox
 
 To refresh an existing sandbox, you must invoke an update on the sandbox and at a minimum specify a license type. 
 
@@ -63,7 +61,7 @@ To refresh an existing sandbox, you must invoke an update on the sandbox and at 
 
 See notes above in *Create Sandbox* for allowed license types and other fields to set. 
 
-### Get Single Sandbox Status
+## Get Single Sandbox Status
 
 To get the status of a single sandbox we will use SOQL again. This is similar to the list operation above, only we will limit to the most recent sandbox that matches the name we are querying for. This is tricky, requiring changing the where portion of the query to your own sandbox name. 
 
