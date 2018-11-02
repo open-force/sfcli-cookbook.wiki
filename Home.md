@@ -23,7 +23,7 @@ Below are a list of problem areas for which we have existing recipes:
 - Data Management
 - Debug Logs
 - Reporting Org Limits
-- Sandbox Management
+- [Sandbox Management](https://github.com/open-force/sfcli-cookbook/wiki/Sandbox_Management)
 - Scheduling Commands in Linux
 - Scheduling Commands in Mac OS bash
 - Scheduling Commands in Windows
